@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="zl0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -188,6 +188,19 @@ textarea.in{font-family:ui-monospace,Menlo,Consolas,monospace}
 .hbtn.demo{background:var(--goldL);color:#13213a;border-color:transparent;font-weight:700}
 .lics{display:grid;gap:2px;padding:12px 14px;border-radius:10px;background:var(--goldbg);margin:10px 0}.lics.ok{background:var(--t2)}
 .ex .card h2{display:flex;align-items:center;gap:10px}.ex .card h2 .ic{width:22px;height:22px;color:var(--gold)}
+/* pantalla de activación: sin licencia no se muestra el programa */
+html.zl0 body>*{visibility:hidden}
+html.zl1 body>:not(#zlic):not(#toast){display:none!important}
+#zlic{position:fixed;inset:0;z-index:90;overflow:auto;background:#0f2241;color:#13213a;font:16px/1.5 Inter,'IBM Plex Sans',system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) 16px 28px;display:grid}
+#zlic main{margin:auto;width:100%;max-width:520px;background:#fff;border-radius:16px;padding:24px;display:grid;gap:18px}
+#zlic header{display:flex;gap:14px;align-items:center;position:static;background:none;padding:0;margin:0;border:0}#zlic h1{margin:0;font-size:22px;line-height:1.2;color:#0f2241}#zlic h2{margin:0;font-size:16px;color:#0f2241}#zlic p{margin:0;color:#46536a;font-size:15px}
+#zlic section{display:grid;gap:10px}#zlic .lic-zr{border-top:1px solid #dfe3ea;padding-top:16px}#zlic .lic-zr[hidden],#zlic .lic-zm:empty,#zlic .lic-zb [hidden]{display:none}
+#zlic .lic-zm{background:#fdf1d3;color:#4d3800;border-radius:10px;padding:11px 14px}
+#zlic output{font:700 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:#eef2f8;border-radius:10px;padding:14px;text-align:center;user-select:all}
+#zlic textarea{width:100%;box-sizing:border-box;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #7f8ca1;border-radius:10px;background:#fff;color:#13213a;word-break:break-all}
+#zlic .lic-zb{display:flex;flex-wrap:wrap;gap:10px}#zlic .lic-zb>*{flex:1 1 150px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid #7f8ca1;background:#fff;color:#0f2241;font-family:inherit;font-size:16px;font-weight:600;text-decoration:none;text-align:center;cursor:pointer;padding:8px 12px}#zlic .lic-zb>.lic-zp{background:#e6bc58;border-color:#e6bc58}
+#zlic :focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+.lfoot{max-width:1280px;margin:0 auto;padding:6px 16px 24px;color:var(--mut);font-size:12.5px;text-align:center}
 /* subpresupuestos y catálogo */
 .subs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
 .subs button{flex:none;display:grid;gap:1px;text-align:left;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
@@ -257,6 +270,7 @@ textarea.in{font-family:ui-monospace,Menlo,Consolas,monospace}
 .cs h4{margin:2px 0 6px;font:700 14px var(--fd);color:var(--h2)}.cs .fx{margin:0 0 6px;font:600 14.5px/1.45 var(--fb);color:var(--h2)}
 .cs .exm{margin:0 0 6px;font-size:13.5px;color:var(--ink);background:color-mix(in srgb,var(--mo) 8%,var(--sf));border-radius:8px;padding:6px 8px}.cs .exm span{display:block;font:700 11.5px var(--fb);color:var(--mo);text-transform:none;margin-bottom:2px}
 </style>
+<footer class="lfoot" id="lic-de"></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-u" data-act="undo" hidden>Deshacer</button></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div id="modal-b"></div></div>
 <datalist id="unds"><option>hh</option><option>hm</option><option>m3</option><option>m2</option><option>m</option><option>kg</option><option>bls</option><option>und</option><option>p2</option><option>gal</option><option>l</option><option>glb</option><option>%MO</option><option>pza</option><option>rll</option><option>día</option><option>mes</option><option>viaje</option></datalist>
@@ -264,8 +278,8 @@ textarea.in{font-family:ui-monospace,Menlo,Consolas,monospace}
 <script>
 {
 const LOGO = 'data:image/png;base64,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';
-const MARCA = { n: 'ZUMA Ingenieros', razon: 'CORPORACIÓN ZUMA INGENIEROS S.A.C.', lema: 'Ingeniería sólida, obras que perduran.' };
-const KEY = 'presupuestos-zuma-v1', APPV = '3.2.1';
+const MARCA = { n: 'ZUMA Ingenieros', razon: 'ZUMA Ingenieros', lema: 'Ingeniería sólida, obras que perduran.' };
+const KEY = 'presupuestos-zuma-v1', APPV = '3.3';
 const LIBVER = 3, LIBNEW = { 2: { ins: ['i-kk', 'i-l20'], apu: ['a-exm', 'a-ees', 'a-mso', 'a-mca', 'a-la20'] }, 3: { ins: [], apu: ['a-tca', 'a-tin', 'a-tex', 'a-cie', 'a-cpi', 'a-ppo', 'a-pce', 'a-pcm', 'a-zoc', 'a-czo', 'a-pin', 'a-pti', 'a-ven', 'a-pnt', 'a-pcl', 'a-pex'] } };
 const LIB = { xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', jspdf: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', at: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js' };
 
@@ -1494,32 +1508,93 @@ function moveBlock(dir) {
 }
 
 /* ---------- licencia ----------
-   La clave es un texto firmado (ECDSA P-256) que se verifica en el equipo, sin conexión, con la clave pública
-   incluida: la misma de Estructuras ZUMA, con el código de producto PRE. Sin clave válida funciona como demostración.
-   LIC.on = false deja la versión completa del titular. */
-const LIC = { on: true, prod: 'PRE', pub: {"kty":"EC","x":"sv8X9kGmL6VZL1tiBL-v3r-LignsOVJ-XP_zKalespw","y":"zR6FQFaputzBhT-MXbPQEvh9cggqGPArfrWYgwdhHgE","crv":"P-256"}, st: null, KEY: 'zuma-pre-lic', ready: null };
+   El programa solo abre con una clave: un texto firmado (ECDSA P-256) que se verifica en el equipo, sin conexión, con la
+   clave pública incluida. La clave trae el nombre y documento del comprador y los códigos de los equipos donde vale (p.e).
+   Una clave sin códigos vale en cualquier equipo: así siguen sirviendo las emitidas antes y la del titular.
+   El código sale de un par de claves propio de este navegador; la parte privada no se puede extraer, de modo que copiar
+   los datos guardados a otro equipo no copia la licencia. LIC.on = false deja la versión completa del titular. */
+const LIC = { on: true, prod: 'PRE', nom: 'Presupuestos ZUMA', wa: '51915990956', pub: {"kty":"EC","x":"sv8X9kGmL6VZL1tiBL-v3r-LignsOVJ-XP_zKalespw","y":"zR6FQFaputzBhT-MXbPQEvh9cggqGPArfrWYgwdhHgE","crv":"P-256"}, st: null, eq: '', KEY: 'zuma-pre-lic' };
 const licB64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const licHoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const licFecha = x => String(x || '').split('-').reverse().join('/');
+const LIC_AL = { name: 'ECDSA', namedCurve: 'P-256' }, LIC_SG = { name: 'ECDSA', hash: 'SHA-256' }, LIC_AB = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+/* código del equipo: 9 signos de la huella de su clave pública y uno de control, sin letras que se confundan (I, L, O, U) */
+async function licEquipo() {
+  if (LIC.eq) return LIC.eq;
+  const pide = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const ab = indexedDB.open('zuma-equipo', 1); ab.onupgradeneeded = () => ab.result.createObjectStore('k'); const db = await pide(ab);
+  try {
+    const lee = () => pide(db.transaction('k').objectStore('k').get('par')); let par = await lee();
+    if (!par) {
+      const nuevo = await crypto.subtle.generateKey(LIC_AL, false, ['sign', 'verify']);
+      try { await pide(db.transaction('k', 'readwrite').objectStore('k').add(nuevo, 'par')); } catch (e) { }   // otra pestaña pudo crearlo primero: vale el que quedó guardado
+      par = await lee();
+    }
+    const reto = crypto.getRandomValues(new Uint8Array(32)); if (!(await crypto.subtle.verify(LIC_SG, par.publicKey, await crypto.subtle.sign(LIC_SG, par.privateKey, reto), reto))) throw new Error('equipo');
+    const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await crypto.subtle.exportKey('raw', par.publicKey))); let n = 0n, t = '', c = 0; for (let i = 0; i < 6; i++) n = n * 256n + BigInt(h[i]);
+    for (let i = 0; i < 9; i++) { const v = Number(n & 31n); n >>= 5n; t += LIC_AB[v]; c += v * (i + 2); }
+    t += LIC_AB[c % 31]; return LIC.eq = t.slice(0, 5) + '-' + t.slice(5);
+  } finally { db.close(); }
+}
 async function licCheck(key) {
   if (!LIC.on) return { ok: true };
+  if (!key) return { ok: false, msg: '' };
   try {
-    const m = /^ZUMA-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(key || '').replace(/\s+/g, '')); if (!m) return { ok: false, msg: key ? 'La clave no tiene el formato correcto: pégala completa, desde «ZUMA-»' : '' };
-    const pk = await crypto.subtle.importKey('jwk', LIC.pub, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']), data = licB64(m[1]);
-    if (!(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pk, licB64(m[2]), data))) return { ok: false, msg: 'La clave no es válida' };
-    const p = JSON.parse(new TextDecoder().decode(data)); if (p.p !== LIC.prod) return { ok: false, msg: 'La clave es de otro programa' };
-    if (p.x && p.x < today()) return { ok: false, msg: `La licencia de ${p.n || 'este equipo'} venció el ${p.x}` };
+    const m = /^ZUMA-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(key).replace(/\s+/g, '')); if (!m) return { ok: false, msg: 'La clave está incompleta. Cópiala entera, desde «ZUMA-».' };
+    const pk = await crypto.subtle.importKey('jwk', LIC.pub, LIC_AL, false, ['verify']), data = licB64(m[1]);
+    if (!(await crypto.subtle.verify(LIC_SG, pk, licB64(m[2]), data))) return { ok: false, msg: 'La clave no es válida. Revisa que esté copiada entera.' };
+    const p = JSON.parse(new TextDecoder().decode(data)); if (p.p !== LIC.prod) return { ok: false, msg: 'Esta clave es del otro programa ZUMA.' };
+    if (p.x && p.x < licHoy()) return { ok: false, msg: `La licencia de ${p.n || 'este equipo'} venció el ${licFecha(p.x)}. Escríbenos para renovarla: tus proyectos siguen guardados.` };
+    if (p.e) { let eq = ''; try { eq = await licEquipo(); } catch (e) { } if (!eq || !p.e.includes(eq)) return { ok: false, msg: 'Esta clave se hizo para otro equipo. Envíanos el código de este para ayudarte.' }; }
     return { ok: true, n: p.n || '', d: p.d || '', x: p.x || '' };
-  } catch (e) { return { ok: false, msg: 'Este navegador no pudo verificar la clave' }; }
+  } catch (e) { return { ok: false, msg: 'Este navegador no pudo verificar la clave. Prueba con Chrome, Edge o Safari al día.' }; }
 }
-const licOK = () => !LIC.on || !!(LIC.st && LIC.st.ok && !(LIC.st.x && LIC.st.x < today()));
-function licSync() { const b = $('bt-lic'); b.hidden = !LIC.on; b.textContent = licOK() ? 'Licencia' : 'Demo'; b.classList.toggle('demo', !licOK()); }
-function licInit() { let k = ''; try { k = localStorage.getItem(LIC.KEY) || ''; } catch (e) {} licSync(); LIC.ready = licCheck(k).then(st => { LIC.st = st; licSync(); }); }
+const licOK = () => !LIC.on || !!(LIC.st && LIC.st.ok && !(LIC.st.x && LIC.st.x < licHoy()));
+/* a nombre de quién está la licencia: se ve en el programa y al pie de los documentos */
+const licDoc = d => (/^\d{8}$/.test(d) ? 'DNI ' : /^\d{11}$/.test(d) ? 'RUC ' : /^\d{4,6}$/.test(d) ? 'CIP ' : '') + d;
+const licDe = () => { const s = LIC.st || {}; return LIC.on && s.n ? s.n + (s.d ? ' · ' + licDoc(s.d) : '') : ''; };
+const licDias = () => { const x = LIC.st && LIC.st.x; return x ? Math.round((Date.parse(x) - Date.parse(licHoy())) / 864e5) : Infinity; };
+const licLee = () => { try { return localStorage.getItem(LIC.KEY) || ''; } catch (e) { return ''; } };
+/* arranque: con la clave en regla abre el programa; si no, muestra la pantalla de activación */
+async function licInicio(abrir) {
+  LIC.st = await licCheck(licLee()); const raiz = document.documentElement;
+  if (!licOK()) { raiz.classList.remove('zl0'); raiz.classList.add('zl1'); return licPantalla(); }
+  raiz.classList.remove('zl0'); abrir();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !licOK()) location.reload(); });
+}
+async function licPantalla() {
+  const q = document.createElement('div'); q.id = 'zlic'; const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), sola = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  q.innerHTML = `<main><header><img src="${LOGO}" alt="" width="44" height="50"><div><h1>${LIC.nom}</h1><p>ZUMA Ingenieros</p></div></header>
+    <p class="lic-zm" role="alert"></p>
+    <section><h2>1. Envíanos el código de tu equipo</h2>${ios && !sola ? '<p>En iPhone o iPad, primero toca Compartir y «Agregar a inicio». Abre el programa desde ese ícono y usa el código que salga ahí.</p>' : '<p>Tu clave se hace para este equipo. Usa siempre este mismo navegador.</p>'}
+      <output>…</output><div class="lic-zb"><a class="lic-zp" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" data-z="copia">Copiar código</button></div></section>
+    <section><h2><label for="zk">2. Pega la clave que te enviamos</label></h2><textarea id="zk" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ZUMA-…"></textarea><div class="lic-zb"><button type="button" class="lic-zp" data-z="activa">Activar</button></div></section>
+    <section class="lic-zr" hidden><h2>Tus proyectos</h2><p>Siguen guardados en este equipo. Puedes descargar una copia.</p><div class="lic-zb lic-zl"></div></section></main>`;
+  document.body.append(q); const uno = s => q.querySelector(s), di = t => { uno('.lic-zm').textContent = t; }; di(LIC.st && LIC.st.msg || '');
+  const copias = licCopias(); if (copias.length) { uno('.lic-zr').hidden = false; for (const [t, f] of copias) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; uno('.lic-zl').append(b); } }
+  let eq = ''; try { eq = await licEquipo(); } catch (e) { }
+  uno('output').textContent = eq || 'Sin código'; uno('a.lic-zp').href = `https://wa.me/${LIC.wa}?text=` + encodeURIComponent(`Hola. El código de mi equipo para ${LIC.nom} es ${eq}.\nMi nombre completo: \nMi DNI o RUC: `);
+  if (!eq) { uno('a.lic-zp').hidden = uno('[data-z=copia]').hidden = true; di('Este navegador no permite guardar datos. Sal del modo incógnito o abre el programa en Chrome, Edge o Safari.'); }
+  uno('[data-z=copia]').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(eq); b.textContent = 'Copiado'; } catch (x) { getSelection().selectAllChildren(uno('output')); } };
+  uno('[data-z=activa]').onclick = async () => {
+    const k = uno('#zk').value.replace(/\s+/g, ''); if (!k) return di('Pega aquí la clave que te enviamos.');
+    const st = await licCheck(k); if (!st.ok) { di(st.msg); uno('.lic-zm').scrollIntoView({ block: 'nearest' }); return; }
+    try { localStorage.setItem(LIC.KEY, k); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { return di('No se pudo guardar la clave: el espacio del navegador está lleno o bloqueado.'); }
+    location.reload();
+  };
+}
+/* copias que se ofrecen en la pantalla de activación: un archivo por proyecto, que se abre luego con «Abrir respaldo» */
+function licCopias() {
+  const L = LST.items.length ? LST.items : FIRST ? [] : [{ id: P.pid, nombre: P.proy.nombre }];
+  return L.map(i => [i.nombre || 'Proyecto', () => { let p = null; try { p = JSON.parse(localStorage.getItem(KEYP(i.id)) || 'null') || (P.pid === i.id ? P : null); } catch (e) {} if (p) saveFile(slug(i.nombre) + '-presupuestos-zuma.json', new Blob([JSON.stringify({ formato: 'PRESUPUESTOS-ZUMA', version: 1, guardado: new Date().toISOString(), proyecto: p }, null, 1)], { type: 'application/json' })); }]);
+}
+function licSync() { const b = $('bt-lic'), n = licDias(); b.hidden = !LIC.on; b.textContent = n > 10 ? 'Licencia' : n > 0 ? `Vence en ${n} día${n > 1 ? 's' : ''}` : 'Vence hoy'; b.classList.toggle('demo', n <= 10); const d = licDe(); $('lic-de').textContent = d ? 'Licencia de uso: ' + d : ''; }
 function licModal() {
-  const s = LIC.st || {}, ok = licOK();
-  modal(`<h2>Licencia</h2><div class="lics${ok ? ' ok' : ''}">${ok ? `<b>Licencia activa</b><span>${esc(s.n)}${s.d ? ' · ' + esc(s.d) : ''}${s.x ? ' · vence el ' + esc(s.x) : ' · sin vencimiento'}</span>` : `<b>Versión de demostración</b><span>${esc(s.msg || 'Aún no hay una clave activa en este equipo')}</span>`}</div>
-    <p class="hint" style="margin:0 0 10px">Sin licencia puedes armar y revisar presupuestos en pantalla, y guardar tus proyectos. Los PDF salen con marca de agua y la descarga en Excel queda reservada.</p>
-    <label class="f"><span>Clave de licencia</span><textarea class="in" id="lic-k" rows="4" spellcheck="false" autocomplete="off" placeholder="ZUMA-…"></textarea></label>
-    <div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="licSet">Activar licencia</button>${ok ? '<button type="button" class="btn" data-act="licDel">Quitar la licencia de este equipo</button>' : ''}<button type="button" class="btn" data-act="cerrar">Cerrar</button></div>
-    <p class="hint">La clave se verifica en este equipo, sin conexión, y se guarda solo aquí.</p>`);
+  const s = LIC.st || {};
+  modal(`<h2>Licencia</h2><div class="lics ok"><b>${esc(licDe())}</b><span>${s.x ? 'Vence el ' + licFecha(s.x) : 'Sin vencimiento'}${LIC.eq ? ' · Equipo ' + LIC.eq : ''}</span></div>
+    <p class="hint" style="margin:0 0 10px">Es personal y vale en los equipos registrados. Tu nombre y documento salen al pie de los PDF. Para renovar, pega aquí la clave nueva.</p>
+    <label class="f"><span>Clave nueva</span><textarea class="in" id="lic-k" rows="4" spellcheck="false" autocomplete="off" placeholder="ZUMA-…"></textarea></label>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="licSet">Activar</button><button type="button" class="btn" data-act="licDel">Quitar la licencia de este equipo</button><button type="button" class="btn" data-act="cerrar">Cerrar</button></div>`);
 }
 
 /* ---------- acciones ---------- */
@@ -1528,7 +1603,7 @@ const ACT = {
   undo: () => undo(),
   lic: () => licModal(),
   licSet: async () => { const k = $('lic-k').value.replace(/\s+/g, ''), st = await licCheck(k); if (!st.ok) return toast(st.msg || 'Pega la clave de licencia'); try { localStorage.setItem(LIC.KEY, k); } catch (e) {} LIC.st = st; licSync(); closeModal(); render(); toast('Licencia activada' + (st.n ? '. Gracias, ' + st.n : '')); },
-  licDel: () => { try { localStorage.removeItem(LIC.KEY); } catch (e) {} LIC.st = { ok: false, msg: '' }; licSync(); closeModal(); render(); toast('Licencia quitada de este equipo'); },
+  licDel: t => { if (!t.dataset.ok) { t.dataset.ok = 1; t.textContent = 'Sí, quitarla y cerrar el programa'; return; } save(); try { localStorage.removeItem(LIC.KEY); } catch (e) {} location.reload(); },
   wiz: () => wizModal(),
   wizOk: () => { const n = $('w-n').value.trim(); if (!n) { $('w-n').focus(); return toast('Escribe el nombre del proyecto'); }
     const q = blank($('w-k').checked); q.pid = uid(); q.ejemplo = false; Object.assign(q.proy, { nombre: n, cliente: $('w-c').value.trim(), ubic: $('w-u').value.trim(), area: num($('w-a').value) || 10 });
@@ -1703,7 +1778,7 @@ const usedApus = C => { const seen = new Set(), out = []; for (const x of C.part
 const ggPctTxt = C => fm(C.cd ? C.gg / C.cd * 100 : 0);
 
 async function exportXls() {
-  await LIC.ready; if (!licOK()) { licModal(); return toast('La descarga en Excel necesita una licencia'); }
+  if (!licOK()) return location.reload();
   try {
     toast('Preparando el Excel…'); await lib(LIB.xlsx); const X = window.XLSX, C = calc(), wb = X.utils.book_new(), pr = P.proy;
     const head = t => [[MARCA.razon], [t], ['Proyecto: ' + (pr.nombre || '')], ['Propietario: ' + (pr.cliente || '')], ['Ubicación: ' + (pr.ubic || '')], ['Fecha: ' + (pr.fecha || '')], []];
@@ -1760,7 +1835,7 @@ async function exportXls() {
 }
 
 async function exportPdf(only) {
-  await LIC.ready;
+  if (!licOK()) return location.reload();
   const SEC = only || S.pdf;
   if (!Object.values(SEC).some(Boolean)) return toast('Elige al menos una sección del reporte');
   try {
@@ -1938,7 +2013,7 @@ async function exportPdf(only) {
     if (idxPage) { doc.setPage(idxPage - 1); let iy = 52; doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(...band); doc.text('Contenido', M, 47); doc.setFontSize(9.5);
       for (const [t, pg] of IDX) { if (iy > 270) break; doc.setFont('helvetica', 'normal'); doc.setTextColor(...ink); doc.text(t, M + 2, iy); const tw = doc.getTextWidth(t), pw = doc.getTextWidth(String(pg)); doc.setTextColor(...mut); doc.setLineDashPattern([0.4, 1.2], 0); doc.setDrawColor(...mut); doc.line(M + 4 + tw, iy - 0.8, W - M - 4 - pw, iy - 0.8); doc.setLineDashPattern([], 0); doc.setTextColor(...ink); doc.setFont('helvetica', 'bold'); doc.text(String(pg), W - M - 2, iy, { align: 'right' }); iy += 8; } }
     for (let i = SEC.car ? 2 : 1; i <= np; i++) { doc.setPage(i); const W = doc.internal.pageSize.getWidth(), Hp = doc.internal.pageSize.getHeight(); doc.setDrawColor(214, 220, 226); doc.line(M, Hp - 12, W - M, Hp - 12); doc.setFontSize(7); doc.setTextColor(...mut); doc.text(`${MARCA.n} · Presupuestos ZUMA${pr.ing ? ' · Elaborado por: ' + pr.ing + (pr.cip ? ' (CIP ' + pr.cip + ')' : '') : ''}`, M, Hp - 8); doc.text(`Página ${i} de ${np}`, W - M, Hp - 8, { align: 'right' }); }
-    if (!licOK()) for (let i = 1; i <= np; i++) { doc.setPage(i); const W = doc.internal.pageSize.getWidth(), Hp = doc.internal.pageSize.getHeight(); doc.saveGraphicsState(); doc.setGState(new doc.GState({ opacity: 0.2 })); doc.setFont('helvetica', 'bold'); doc.setFontSize(40); doc.setTextColor(90, 100, 115); const d = 74; doc.text('VERSIÓN DE DEMOSTRACIÓN', W / 2 - d, Hp / 2 + d, { angle: 45 }); doc.restoreGraphicsState(); }
+    const lde = licDe(); if (lde) { doc.setProperties({ title: pr.nombre || 'Presupuesto', subject: 'Licencia de uso: ' + lde, creator: 'Presupuestos ZUMA ' + APPV }); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...mut); doc.text('Licencia de uso: ' + lde, M, doc.internal.pageSize.getHeight() - 4.6); } }
     await saveFile(slug(pr.nombre) + (only && only.val ? '-valorizacion.pdf' : '-presupuesto.pdf'), doc.output('blob'));
   } catch (e) { console.error(e); toast(e.message || 'No se pudo crear el PDF'); }
 }
@@ -1982,8 +2057,7 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.ke
 $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h) && h !== S.tab) { S.tab = h; render(); } });
 window.PZ = { get P() { return P; }, set P(v) { P = v; }, get S() { return S; }, calc, importMetrado, importPaste, numLet, letras, render, catalog, apuCalc, fix, sample };
-licInit();
-render();
+licInicio(() => { licSync(); render(); });
 }
 </script>
 <script>if ('serviceWorker' in navigator && window.isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>

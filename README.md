@@ -1,6 +1,6 @@
 # Presupuestos ZUMA
 
-Programa de costos y presupuestos de obra de CORPORACIÓN ZUMA INGENIEROS S.A.C.
+Programa de costos y presupuestos de obra de ZUMA Ingenieros.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
 Catálogo de unas 150 partidas con análisis de precios unitarios, insumos con índices unificados,
@@ -17,7 +17,8 @@ https://yoelzuasnabar.github.io/presupuestos-zuma/
 
 ## Licencia
 
-Desde la versión 2.4 el programa trabaja en modo demostración hasta activar una clave (botón
-«Demo» de la barra superior). En la demostración se arma y revisa todo en pantalla y se
-guardan proyectos; los PDF salen con marca de agua y la descarga en Excel queda reservada.
-Usa la misma firma que Estructuras ZUMA, con el código de producto `PRE`.
+Desde la versión 3.3 el programa solo abre con una clave. Al abrirlo sin ella muestra el código del equipo; con ese
+código se crea la clave, que lleva el nombre y documento del comprador y vale en los equipos indicados. El nombre y el
+documento salen en el programa y al pie de cada PDF. Las claves emitidas antes siguen sirviendo. Los proyectos
+guardados no se tocan y se pueden descargar aunque la licencia haya vencido. Usa la misma firma que Estructuras ZUMA,
+con el código de producto `PRE`.
