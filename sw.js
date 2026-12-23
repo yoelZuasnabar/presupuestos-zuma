@@ -1,5 +1,5 @@
 /* Presupuestos ZUMA · funciona sin conexión y se actualiza solo al abrirlo con internet */
-const CACHE = 'presupuestos-zuma-3.2.2';
+const CACHE = 'presupuestos-zuma-3.2.3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'];
 self.addEventListener('install', e => {
