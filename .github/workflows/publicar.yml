@@ -1,0 +1,32 @@
+# Publica en la web la versión armada (sin comentarios y con nombres internos acortados) cada vez que cambia main.
+# Necesita: Settings › Pages › Source: GitHub Actions.
+name: Publicar la web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock terser@5.51.4
+      - run: node herramientas/construir.mjs . "$RUNNER_TEMP/web"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/web
+      - id: web
+        uses: actions/deploy-pages@v4
