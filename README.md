@@ -1,6 +1,6 @@
 # Presupuestos ZUMA
 
-Programa de costos y presupuestos de obra de CORPORACIÓN ZUMA INGENIEROS S.A.C.
+Programa de costos y presupuestos de obra de ZUMA Ingenieros.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
 Análisis de precios unitarios, insumos con índices unificados, presupuesto por títulos y
