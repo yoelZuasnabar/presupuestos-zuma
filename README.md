@@ -22,3 +22,7 @@ código se crea la clave, que lleva el nombre y documento del comprador y vale e
 documento salen en el programa y al pie de cada PDF. Las claves emitidas antes siguen sirviendo. Los proyectos
 guardados no se tocan y se pueden descargar aunque la licencia haya vencido. Usa la misma firma que Estructuras ZUMA,
 con el código de producto `PRE`.
+
+## Derechos de autor
+
+© 2026 Yoel R. Zuasnabar M. Todos los derechos reservados. Ver `DERECHOS.txt`.

@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  © 2026 Yoel R. Zuasnabar M. Todos los derechos reservados.
+  Prohibida la copia, modificación, distribución o reventa, total o parcial, sin permiso escrito del autor.
+  Obra protegida por la Ley sobre el Derecho de Autor del Perú (Decreto Legislativo 822).
+-->
 <html lang="es" class="zl0">
 <head>
 <meta charset="utf-8">
@@ -288,7 +293,7 @@ html.zl1 body>:not(#zlic):not(#toast){display:none!important}
 .cs h4{margin:2px 0 6px;font:700 14px var(--fd);color:var(--h2)}.cs .fx{margin:0 0 6px;font:600 14.5px/1.45 var(--fb);color:var(--h2)}
 .cs .exm{margin:0 0 6px;font-size:13.5px;color:var(--ink);background:color-mix(in srgb,var(--mo) 8%,var(--sf));border-radius:8px;padding:6px 8px}.cs .exm span{display:block;font:700 11.5px var(--fb);color:var(--mo);text-transform:none;margin-bottom:2px}
 </style>
-<footer class="lfoot" id="lic-de"></footer>
+<footer class="lfoot"><span id="lic-de"></span><br>© 2026 Yoel R. Zuasnabar M. Todos los derechos reservados.</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-u" data-act="undo" hidden>Deshacer</button></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div id="modal-b"></div></div>
 <datalist id="unds"><option>hh</option><option>hm</option><option>m3</option><option>m2</option><option>m</option><option>kg</option><option>bls</option><option>und</option><option>p2</option><option>gal</option><option>l</option><option>glb</option><option>%MO</option><option>pza</option><option>rll</option><option>día</option><option>mes</option><option>viaje</option></datalist>
@@ -2031,7 +2036,7 @@ async function exportPdf(only) {
     if (idxPage) { doc.setPage(idxPage - 1); let iy = 52; doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(...band); doc.text('Contenido', M, 47); doc.setFontSize(9.5);
       for (const [t, pg] of IDX) { if (iy > 270) break; doc.setFont('helvetica', 'normal'); doc.setTextColor(...ink); doc.text(t, M + 2, iy); const tw = doc.getTextWidth(t), pw = doc.getTextWidth(String(pg)); doc.setTextColor(...mut); doc.setLineDashPattern([0.4, 1.2], 0); doc.setDrawColor(...mut); doc.line(M + 4 + tw, iy - 0.8, W - M - 4 - pw, iy - 0.8); doc.setLineDashPattern([], 0); doc.setTextColor(...ink); doc.setFont('helvetica', 'bold'); doc.text(String(pg), W - M - 2, iy, { align: 'right' }); iy += 8; } }
     for (let i = SEC.car ? 2 : 1; i <= np; i++) { doc.setPage(i); const W = doc.internal.pageSize.getWidth(), Hp = doc.internal.pageSize.getHeight(); doc.setDrawColor(214, 220, 226); doc.line(M, Hp - 12, W - M, Hp - 12); doc.setFontSize(7); doc.setTextColor(...mut); doc.text(`${MARCA.n} · Presupuestos ZUMA${pr.ing ? ' · Elaborado por: ' + pr.ing + (pr.cip ? ' (CIP ' + pr.cip + ')' : '') : ''}`, M, Hp - 8); doc.text(`Página ${i} de ${np}`, W - M, Hp - 8, { align: 'right' }); }
-    const lde = licDe(); if (lde) { doc.setProperties({ title: pr.nombre || 'Presupuesto', subject: 'Licencia de uso: ' + lde, creator: 'Presupuestos ZUMA ' + APPV }); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...mut); doc.text('Licencia de uso: ' + lde, M, doc.internal.pageSize.getHeight() - 4.6); } }
+    const lde = licDe(); if (lde) { doc.setProperties({ title: pr.nombre || 'Presupuesto', subject: 'Licencia de uso: ' + lde, creator: 'Presupuestos ZUMA ' + APPV + ' - (c) Yoel R. Zuasnabar M.' }); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...mut); doc.text('Licencia de uso: ' + lde, M, doc.internal.pageSize.getHeight() - 4.6); } }
     await saveFile(slug(pr.nombre) + (only && only.val ? '-valorizacion.pdf' : '-presupuesto.pdf'), doc.output('blob'));
   } catch (e) { console.error(e); toast(e.message || 'No se pudo crear el PDF'); }
 }

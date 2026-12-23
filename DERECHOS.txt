@@ -1,0 +1,12 @@
+© 2026 Yoel R. Zuasnabar M. Todos los derechos reservados.
+
+Los programas Presupuestos ZUMA y ZUMA Ingenieros · Estructuras, su código, diseño, textos e
+imágenes son obra de Yoel R. Zuasnabar M. y están protegidos por la Ley sobre el Derecho de
+Autor del Perú (Decreto Legislativo 822).
+
+Que este código se pueda ver no da permiso para usarlo. Sin autorización escrita del autor no se
+puede copiar, modificar, distribuir, publicar ni vender, ni quitar o evadir su licencia de uso.
+Cada licencia es personal, para los equipos registrados, y no se puede revender ni compartir.
+
+Los tipos de letra de la carpeta fonts/, si está incluida, son de sus autores y conservan su
+propia licencia (OFL).
