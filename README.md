@@ -13,3 +13,10 @@ https://yoelzuasnabar.github.io/presupuestos-zuma/
 - Android (Chrome): menú ⋮ → Instalar aplicación.
 - iPhone y iPad (Safari): Compartir → Agregar a inicio.
 - Computadora (Chrome o Edge): ícono de instalar en la barra de direcciones.
+
+## Licencia
+
+Desde la versión 2.4 el programa trabaja en modo demostración hasta activar una clave (botón
+«Demo» de la barra superior). En la demostración se arma y revisa todo en pantalla y se
+guardan proyectos; los PDF salen con marca de agua y la descarga en Excel queda reservada.
+Usa la misma firma que Estructuras ZUMA, con el código de producto `PRE`.
