@@ -3,9 +3,10 @@
 Programa de costos y presupuestos de obra de CORPORACIÓN ZUMA INGENIEROS S.A.C.
 Autor del programa: Ing. Yoel R. Zuasnabar M.
 
-Análisis de precios unitarios, insumos con índices unificados, presupuesto por títulos y
-partidas, gastos generales, fórmula polinómica, cronograma valorizado y valorizaciones con
-reajuste. Importa el metrado de Estructuras ZUMA. Exporta a PDF y Excel.
+Catálogo de unas 150 partidas con análisis de precios unitarios, insumos con índices unificados,
+subpresupuestos con hoja resumen, gastos generales, fórmula polinómica, cronograma valorizado y
+valorizaciones con reajuste. Guarda varios proyectos e incluye ejemplos. Importa el metrado de
+Estructuras ZUMA. Exporta un expediente en PDF (carátula, índice, hoja resumen) y un libro de Excel.
 
 Se instala desde el navegador y funciona sin conexión:
 https://yoelzuasnabar.github.io/presupuestos-zuma/
